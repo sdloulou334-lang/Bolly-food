@@ -19,35 +19,43 @@
 
 <body>
 
-  <!-- HEADER -->
-  <header class="header">
-    <a href="#home" class="logo" aria-label="BOLLY FOOD">
-      BOLLY<span>FOOD</span>
-    </a>
 
-    <nav class="nav" id="nav">
-      <a href="#home" data-i18n="navHome">Accueil</a>
-      <a href="#menu" data-i18n="navMenu">Menu</a>
-      <a href="#about" data-i18n="navAbout">À propos</a>
-      <a href="#contact" data-i18n="navContact">Contact</a>
-    </nav>
+<header class="header">
+  <a href="#home" class="logo" aria-label="BOLLY FOOD">
+    BOLLY<span>FOOD</span>
+  </a>
 
-    <div class="header-actions">
-      <button class="language-btn" id="languageBtn" type="button">
-        العربية
-      </button>
+  <nav class="nav" id="nav">
+    <a href="#home" data-i18n="navHome">Accueil</a>
+    <a href="#menu" data-i18n="navMenu">Menu</a>
+    <a href="#about" data-i18n="navAbout">À propos</a>
+    <a href="#contact" data-i18n="navContact">Contact</a>
+  </nav>
 
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        type="button"
-        aria-label="Ouvrir le menu"
-        aria-expanded="false"
-      >
-        ☰
-      </button>
-    </div>
-  </header>
+  <div class="header-actions">
+
+    <button class="cart-btn" id="cartBtn" type="button"
+      aria-label="Shopping cart">
+      🛒 <span id="cartCount">0</span>
+    </button>
+
+    <button class="language-btn" id="languageBtn" type="button">
+      العربية
+    </button>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false"
+    >
+      ☰
+    </button>
+
+  </div>
+</header>
+
 
   <main>
 
