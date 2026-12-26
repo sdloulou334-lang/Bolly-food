@@ -403,6 +403,18 @@ const menuToggle = document.getElementById("menuToggle");
 const nav = document.getElementById("nav");
 
 // =====================================
+// CART ELEMENTS
+// =====================================
+
+const cartBtn = document.getElementById("cartBtn");
+const cartCount = document.getElementById("cartCount");
+const cartOverlay = document.getElementById("cartOverlay");
+const closeCart = document.getElementById("closeCart");
+const cartItems = document.getElementById("cartItems");
+const cartTotal = document.getElementById("cartTotal");
+const whatsappOrder = document.getElementById("whatsappOrder");
+
+// =====================================
 // RENDER CATEGORIES
 // =====================================
 
