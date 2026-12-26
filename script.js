@@ -474,17 +474,28 @@ function renderProducts() {
             ${description}
           </p>
 
-          <div class="product-bottom">
+          
+<div class="product-bottom">
 
-            <span class="product-category">
-              ${categoryName}
-            </span>
+  <span class="product-category">
+    ${categoryName}
+  </span>
 
-            <span class="product-price">
-              ${product.price} DA
-            </span>
+  <span class="product-price">
+    ${product.price} DA
+  </span>
 
-          </div>
+</div>
+
+<button
+  type="button"
+  class="add-to-cart-btn"
+  data-add-to-cart="${product.id}">
+  ${currentLanguage === "fr"
+    ? "Ajouter au panier"
+    : "أضف إلى السلة"}
+</button>
+
 
         </div>
 
