@@ -673,6 +673,71 @@ function renderCart() {
   whatsappOrder.disabled = cart.length === 0;
 }
 
+// =====================================
+// CART EVENTS
+// =====================================
+
+// ADD PRODUCTS
+menuGrid.addEventListener("click", event => {
+
+  const button = event.target.closest("[data-add-to-cart]");
+
+  if (!button) return;
+
+  addToCart(button.dataset.addToCart);
+
+});
+
+// OPEN CART
+cartBtn.addEventListener("click", () => {
+
+  renderCart();
+
+  cartOverlay.classList.add("active");
+
+});
+
+// CLOSE CART
+closeCart.addEventListener("click", () => {
+
+  cartOverlay.classList.remove("active");
+
+});
+
+// CLOSE WHEN CLICKING OUTSIDE
+cartOverlay.addEventListener("click", event => {
+
+  if (event.target === cartOverlay) {
+    cartOverlay.classList.remove("active");
+  }
+
+});
+
+// INCREASE / DECREASE / REMOVE
+cartItems.addEventListener("click", event => {
+
+  const button = event.target.closest("[data-cart-action]");
+
+  if (!button) return;
+
+  const id = button.dataset.id;
+  const action = button.dataset.cartAction;
+
+  if (action === "increase") {
+    changeCartQuantity(id, 1);
+  }
+
+  if (action === "decrease") {
+    changeCartQuantity(id, -1);
+  }
+
+  if (action === "remove") {
+    removeFromCart(id);
+  }
+
+});
+
+
 
 // =====================================
 // UPDATE LANGUAGE
