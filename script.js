@@ -393,6 +393,8 @@ let currentLanguage =
   localStorage.getItem("bolly-language") || "fr";
 
 let activeCategory = "all";
+// SHOPPING CART
+let cart = [];
 
 const menuGrid = document.getElementById("menuGrid");
 const categoriesContainer = document.getElementById("categories");
