@@ -163,6 +163,53 @@
 
     </section>
 
+    
+<!-- SHOPPING CART -->
+<div class="cart-overlay" id="cartOverlay">
+
+  <div class="cart-modal" id="cartModal">
+
+    <div class="cart-header">
+      <h2 data-i18n="cartTitle">Mon panier</h2>
+
+      <button
+        type="button"
+        class="cart-close"
+        id="closeCart"
+        aria-label="Fermer">
+        ×
+      </button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+    </div>
+
+    <div class="cart-footer">
+
+      <div class="cart-total">
+        <span data-i18n="cartTotal">Total</span>
+        <strong id="cartTotal">0 DA</strong>
+      </div>
+
+      <button
+        type="button"
+        class="whatsapp-order-btn"
+        id="whatsappOrder"
+        data-i18n="cartOrder">
+        Commander sur WhatsApp
+      </button>
+
+      <p class="cart-note" data-i18n="cartNote">
+        Votre commande sera confirmée par téléphone.
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+
     <!-- ABOUT -->
     <section class="about-section section" id="about">
 
