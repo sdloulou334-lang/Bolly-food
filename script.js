@@ -763,7 +763,8 @@ function updatePageLanguage() {
     currentLanguage === "fr" ? "العربية" : "Français";
 
   renderCategories();
-  renderProducts();
+renderProducts();
+renderCart();
 }
 
 // =====================================
