@@ -919,6 +919,25 @@ button {
   margin-top: 12px;
 }
 
+.add-to-cart-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  background: #e91e63;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-to-cart-btn:hover {
+  background: #c2185b;
+}
+
+
 
 
 
