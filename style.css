@@ -800,5 +800,36 @@ button {
   color: #111111;
 }
 
+/* SHOPPING CART BUTTON */
+.cart-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 48px;
+  height: 42px;
+  padding: 0 12px;
+  background: #e91e63;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.cart-btn:hover {
+  background: #c2185b;
+  transform: translateY(-2px);
+}
+
+#cartCount {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+
 
 
