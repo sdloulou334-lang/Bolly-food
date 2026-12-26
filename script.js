@@ -574,6 +574,107 @@ function removeFromCart(productId) {
 }
 
 // =====================================
+// RENDER CART
+// =====================================
+
+function renderCart() {
+
+  const isArabic = currentLanguage === "ar";
+
+  // UPDATE CART COUNT
+  const totalQuantity = cart.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
+
+  cartCount.textContent = totalQuantity;
+
+  // EMPTY CART
+  if (cart.length === 0) {
+
+    cartItems.innerHTML = `
+      <p class="cart-empty">
+        ${isArabic
+          ? "سلتك فارغة حالياً"
+          : "Votre panier est vide."}
+      </p>
+    `;
+
+  } else {
+
+    // DISPLAY PRODUCTS
+    cartItems.innerHTML = cart.map(item => {
+
+      const product = products.find(
+        p => p.id === item.id
+      );
+
+      if (!product) return "";
+
+      const name = product[currentLanguage];
+
+      return `
+        <div class="cart-item">
+
+          <div class="cart-item-info">
+            <h3>${name}</h3>
+            <p>${product.price} DA</p>
+          </div>
+
+          <div class="cart-item-controls">
+
+            <button
+              type="button"
+              data-cart-action="decrease"
+              data-id="${item.id}">
+              −
+            </button>
+
+            <span>${item.quantity}</span>
+
+            <button
+              type="button"
+              data-cart-action="increase"
+              data-id="${item.id}">
+              +
+            </button>
+
+            <button
+              type="button"
+              class="remove-item"
+              data-cart-action="remove"
+              data-id="${item.id}">
+              ×
+            </button>
+
+          </div>
+
+        </div>
+      `;
+
+    }).join("");
+  }
+
+  // CALCULATE TOTAL
+  const total = cart.reduce((sum, item) => {
+
+    const product = products.find(
+      p => p.id === item.id
+    );
+
+    return sum + (
+      product ? product.price * item.quantity : 0
+    );
+
+  }, 0);
+
+  cartTotal.textContent = `${total} DA`;
+
+  whatsappOrder.disabled = cart.length === 0;
+}
+
+
+// =====================================
 // UPDATE LANGUAGE
 // =====================================
 
