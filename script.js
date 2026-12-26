@@ -2,290 +2,200 @@
 const products = [
   // ENTRÉES
   {
-    id: "samoussa",
-    category: "Entrées",
-    price: 400,
-    image: "samoussa.jpg",
-    fr: "Samoussa ×3",
-    ar: "سمبوسة ×3",
+    id: "samoussa", category: "Entrées", price: 400,
+    image: "samoussa.jpg", fr: "Samoussa ×3", ar: "سمبوسة ×3",
     descFr: "Délicieux samoussas croustillants.",
     descAr: "سمبوسة هندية مقرمشة."
   },
   {
-    id: "brochette-tandoori",
-    category: "Entrées",
-    price: 600,
+    id: "brochette-tandoori", category: "Entrées", price: 600,
     image: "brochettes-tandoori.jpg",
-    fr: "Brochettes Tandoori ×3",
-    ar: "أسياخ تندوري ×3",
+    fr: "Brochettes Tandoori ×3", ar: "أسياخ تندوري ×3",
     descFr: "Brochettes marinées aux épices tandoori.",
     descAr: "أسياخ دجاج متبلة بتوابل التندوري."
   },
   {
-    id: "brochette-curry",
-    category: "Entrées",
-    price: 600,
+    id: "brochette-curry", category: "Entrées", price: 600,
     image: "brochettes-curry.jpg",
-    fr: "Brochettes Curry ×3",
-    ar: "أسياخ كاري ×3",
+    fr: "Brochettes Curry ×3", ar: "أسياخ كاري ×3",
     descFr: "Brochettes aux saveurs curry.",
     descAr: "أسياخ بتوابل الكاري."
   },
   {
-    id: "nuggets-4",
-    category: "Entrées",
-    price: 350,
-    image: "nuggets.jpg",
-    fr: "Nuggets ×4",
-    ar: "ناغتس ×4",
+    id: "nuggets-4", category: "Entrées", price: 350,
+    image: "nuggets.jpg", fr: "Nuggets ×4", ar: "ناغتس ×4",
     descFr: "4 pièces de nuggets croustillants.",
     descAr: "4 قطع دجاج مقرمشة."
   },
   {
-    id: "nuggets-6",
-    category: "Entrées",
-    price: 450,
-    image: "nuggets.jpg",
-    fr: "Nuggets ×6",
-    ar: "ناغتس ×6",
+    id: "nuggets-6", category: "Entrées", price: 450,
+    image: "nuggets.jpg", fr: "Nuggets ×6", ar: "ناغتس ×6",
     descFr: "6 pièces de nuggets croustillants.",
     descAr: "6 قطع دجاج مقرمشة."
   },
   {
-    id: "nuggets-9",
-    category: "Entrées",
-    price: 600,
-    image: "nuggets.jpg",
-    fr: "Nuggets ×9",
-    ar: "ناغتس ×9",
+    id: "nuggets-9", category: "Entrées", price: 600,
+    image: "nuggets.jpg", fr: "Nuggets ×9", ar: "ناغتس ×9",
     descFr: "9 pièces de nuggets croustillants.",
     descAr: "9 قطع دجاج مقرمشة."
   },
 
   // BOWLS
   {
-    id: "massala",
-    category: "Bowls",
-    price: 850,
+    id: "massala", category: "Bowls", price: 850,
     image: "chicken-massala.jpg",
-    fr: "Chicken Massala",
-    ar: "دجاج ماسالا",
+    fr: "Chicken Massala", ar: "دجاج ماسالا",
     descFr: "Poulet aux épices massala.",
     descAr: "دجاج بتوابل الماسالا."
   },
   {
-    id: "butter-chicken",
-    category: "Bowls",
-    price: 850,
+    id: "butter-chicken", category: "Bowls", price: 850,
     image: "bowl-butter-chicken.jpg",
-    fr: "Butter Chicken",
-    ar: "دجاج بالزبدة",
+    fr: "Butter Chicken", ar: "دجاج بالزبدة",
     descFr: "Poulet dans une sauce crémeuse au beurre.",
     descAr: "دجاج بصلصة الزبدة الكريمية."
   },
   {
-    id: "chicken-curry",
-    category: "Bowls",
-    price: 850,
+    id: "chicken-curry", category: "Bowls", price: 850,
     image: "chicken-curry.jpg",
-    fr: "Chicken Curry",
-    ar: "دجاج بالكاري",
+    fr: "Chicken Curry", ar: "دجاج بالكاري",
     descFr: "Poulet mijoté aux épices curry.",
     descAr: "دجاج مطهو بتوابل الكاري."
   },
 
   // SANDWICHS NAAN
   {
-    id: "naan-tandoori",
-    category: "Sandwichs Naan",
-    price: 750,
+    id: "naan-tandoori", category: "Sandwichs Naan", price: 750,
     image: "naan-tandoori.jpg",
-    fr: "Chicken Tandoori",
-    ar: "دجاج تندوري",
+    fr: "Chicken Tandoori", ar: "دجاج تندوري",
     descFr: "Sandwich naan au poulet tandoori.",
     descAr: "ساندويتش نان بدجاج التندوري."
   },
   {
-    id: "naan-curry",
-    category: "Sandwichs Naan",
-    price: 750,
+    id: "naan-curry", category: "Sandwichs Naan", price: 750,
     image: "naan-curry.jpg",
-    fr: "Chicken Curry",
-    ar: "دجاج بالكاري",
+    fr: "Chicken Curry", ar: "دجاج بالكاري",
     descFr: "Sandwich naan au poulet curry.",
     descAr: "ساندويتش نان بدجاج الكاري."
   },
   {
-    id: "naan-crousty",
-    category: "Sandwichs Naan",
-    price: 750,
+    id: "naan-crousty", category: "Sandwichs Naan", price: 750,
     image: "naan-crousty.jpg",
-    fr: "Chicken Crousty",
-    ar: "دجاج كروستي",
+    fr: "Chicken Crousty", ar: "دجاج كروستي",
     descFr: "Sandwich naan au poulet croustillant.",
     descAr: "ساندويتش نان بالدجاج المقرمش."
   },
 
   // BURGERS NAAN
   {
-    id: "burger-tandoori",
-    category: "Burgers Naan",
-    price: 700,
+    id: "burger-tandoori", category: "Burgers Naan", price: 700,
     image: "burger-tandoori.jpg",
-    fr: "Burger Tandoori",
-    ar: "برغر تندوري",
+    fr: "Burger Tandoori", ar: "برغر تندوري",
     descFr: "Burger naan au poulet tandoori.",
     descAr: "برغر نان بدجاج التندوري."
   },
   {
-    id: "burger-curry",
-    category: "Burgers Naan",
-    price: 700,
+    id: "burger-curry", category: "Burgers Naan", price: 700,
     image: "burger-curry.jpg",
-    fr: "Burger Curry",
-    ar: "برغر كاري",
+    fr: "Burger Curry", ar: "برغر كاري",
     descFr: "Burger naan aux saveurs curry.",
     descAr: "برغر نان بنكهة الكاري."
   },
   {
-    id: "burger-crousty",
-    category: "Burgers Naan",
-    price: 700,
+    id: "burger-crousty", category: "Burgers Naan", price: 700,
     image: "burger-crousty.jpg",
-    fr: "Burger Crousty",
-    ar: "برغر كروستي",
+    fr: "Burger Crousty", ar: "برغر كروستي",
     descFr: "Burger naan au poulet croustillant.",
     descAr: "برغر نان بالدجاج المقرمش."
   },
 
   // NAANIZZAS
   {
-    id: "naanizza-curry",
-    category: "Naanizzas",
-    price: 550,
+    id: "naanizza-curry", category: "Naanizzas", price: 550,
     image: "naanizza-curry.jpg",
-    fr: "Naanizza Curry",
-    ar: "نانيتزا كاري",
+    fr: "Naanizza Curry", ar: "نانيتزا كاري",
     descFr: "Naan pizza aux saveurs curry.",
     descAr: "نان بيتزا بنكهة الكاري."
   },
   {
-    id: "naanizza-tandoori",
-    category: "Naanizzas",
-    price: 550,
+    id: "naanizza-tandoori", category: "Naanizzas", price: 550,
     image: "naanizza-tandoori.jpg",
-    fr: "Naanizza Tandoori",
-    ar: "نانيتزا تندوري",
+    fr: "Naanizza Tandoori", ar: "نانيتزا تندوري",
     descFr: "Naan pizza au poulet tandoori.",
     descAr: "نان بيتزا بدجاج التندوري."
   },
 
   // WRAPS
   {
-    id: "wrap-tandoori",
-    category: "Wraps",
-    price: 650,
+    id: "wrap-tandoori", category: "Wraps", price: 650,
     image: "wrap-tandoori.jpg",
-    fr: "Wrap Tandoori",
-    ar: "راب تندوري",
+    fr: "Wrap Tandoori", ar: "راب تندوري",
     descFr: "Wrap au poulet tandoori.",
     descAr: "راب بدجاج التندوري."
   },
   {
-    id: "wrap-curry",
-    category: "Wraps",
-    price: 650,
+    id: "wrap-curry", category: "Wraps", price: 650,
     image: "wrap-curry.jpg",
-    fr: "Wrap Curry",
-    ar: "راب كاري",
+    fr: "Wrap Curry", ar: "راب كاري",
     descFr: "Wrap aux saveurs curry.",
     descAr: "راب بنكهة الكاري."
   },
   {
-    id: "wrap-crousty",
-    category: "Wraps",
-    price: 650,
+    id: "wrap-crousty", category: "Wraps", price: 650,
     image: "wrap-crousty.jpg",
-    fr: "Wrap Crousty",
-    ar: "راب كروستي",
+    fr: "Wrap Crousty", ar: "راب كروستي",
     descFr: "Wrap au poulet croustillant.",
     descAr: "راب بالدجاج المقرمش."
   },
 
   // ACCOMPAGNEMENTS
   {
-    id: "fries",
-    category: "Accompagnements",
-    price: 200,
-    image: "fries.jpg",
-    fr: "Frites",
-    ar: "بطاطا مقلية",
+    id: "fries", category: "Accompagnements", price: 200,
+    image: "fries.jpg", fr: "Frites", ar: "بطاطا مقلية",
     descFr: "Frites classiques.",
     descAr: "بطاطا مقلية كلاسيكية."
   },
   {
-    id: "spicy-fries",
-    category: "Accompagnements",
-    price: 250,
+    id: "spicy-fries", category: "Accompagnements", price: 250,
     image: "spicy-fries.jpg",
-    fr: "Frites épicées",
-    ar: "بطاطا حارة",
+    fr: "Frites épicées", ar: "بطاطا حارة",
     descFr: "Frites relevées aux épices.",
     descAr: "بطاطا مقلية بالتوابل الحارة."
   },
 
-  // BOISSONS - SANS IMAGE
+  // BOISSONS
   {
-    id: "drink",
-    category: "Boissons",
-    price: 100,
-    image: null,
-    fr: "Boisson",
-    ar: "مشروب",
+    id: "drink", category: "Boissons", price: 100,
+    image: null, fr: "Boisson", ar: "مشروب",
     descFr: "Boisson fraîche.",
     descAr: "مشروب منعش."
   },
 
-  // SAUCES - SANS IMAGE
+  // SAUCES
   {
-    id: "green-chutney",
-    category: "Sauces",
-    price: 50,
-    image: null,
-    fr: "Green Chutney",
-    ar: "صلصة خضراء",
+    id: "green-chutney", category: "Sauces", price: 50,
+    image: null, fr: "Green Chutney", ar: "صلصة خضراء",
     descFr: "Sauce verte indienne.",
     descAr: "صلصة هندية خضراء."
   },
   {
-    id: "red-spicy",
-    category: "Sauces",
-    price: 50,
-    image: null,
-    fr: "Red Spicy",
-    ar: "صلصة حمراء حارة",
+    id: "red-spicy", category: "Sauces", price: 50,
+    image: null, fr: "Red Spicy", ar: "صلصة حمراء حارة",
     descFr: "Sauce rouge épicée.",
     descAr: "صلصة حمراء حارة."
   },
   {
-    id: "yellow-curry",
-    category: "Sauces",
-    price: 50,
-    image: null,
-    fr: "Yellow Curry",
-    ar: "صلصة كاري صفراء",
+    id: "yellow-curry", category: "Sauces", price: 50,
+    image: null, fr: "Yellow Curry", ar: "صلصة كاري صفراء",
     descFr: "Sauce curry jaune.",
     descAr: "صلصة الكاري الصفراء."
   },
 
   // MENU ENFANT
   {
-    id: "kids-menu",
-    category: "Menu Enfant",
-    price: 650,
+    id: "kids-menu", category: "Menu Enfant", price: 650,
     image: "kids-menu.jpg",
-    fr: "Menu Enfant",
-    ar: "وجبة الأطفال",
+    fr: "Menu Enfant", ar: "وجبة الأطفال",
     descFr: "Un menu spécial pour les enfants.",
     descAr: "وجبة خاصة بالأطفال."
   }
@@ -301,31 +211,24 @@ const translations = {
     navMenu: "Menu",
     navAbout: "À propos",
     navContact: "Contact",
-
     heroEyebrow: "INDIAN STREET FOOD",
     heroTitle: "A TASTE OF INDIA.",
     heroText: "Découvrez une explosion de saveurs et de couleurs.",
     heroButton: "Découvrir notre menu",
     heroScroll: "SCROLL TO DISCOVER",
-
     menuEyebrow: "NOS SPÉCIALITÉS",
     menuTitle: "Notre Menu",
     menuText: "Explorez nos spécialités indiennes.",
-
     aboutEyebrow: "NOTRE UNIVERS",
     aboutTitle: "Bienvenue chez BOLLY FOOD",
     aboutText: "Une expérience de street food inspirée des saveurs de l'Inde.",
-
     contactEyebrow: "RENDEZ-VOUS",
     contactTitle: "Retrouvez-nous",
     contactText: "Venez découvrir nos spécialités à Annaba.",
     phoneButton: "Nous appeler",
-
     location: "Annaba, Algérie",
     footerText: "Tous droits réservés.",
-
     all: "Tout",
-
     categories: {
       "Entrées": "Entrées",
       "Bowls": "Bowls",
@@ -345,31 +248,24 @@ const translations = {
     navMenu: "القائمة",
     navAbout: "من نحن",
     navContact: "اتصل بنا",
-
     heroEyebrow: "مأكولات الشارع الهندية",
     heroTitle: "نكهة الهند بين يديك.",
     heroText: "اكتشفوا تجربة مليئة بالنكهات والألوان.",
     heroButton: "اكتشف قائمتنا",
     heroScroll: "اكتشف المزيد",
-
     menuEyebrow: "تخصصاتنا",
     menuTitle: "قائمة الطعام",
     menuText: "اكتشفوا أشهى أطباقنا الهندية.",
-
     aboutEyebrow: "عالمنا",
     aboutTitle: "مرحباً بكم في BOLLY FOOD",
     aboutText: "تجربة مأكولات الشارع مستوحاة من نكهات الهند.",
-
     contactEyebrow: "زورونا",
     contactTitle: "تواصلوا معنا",
     contactText: "اكتشفوا تخصصاتنا في عنابة.",
     phoneButton: "اتصل بنا",
-
     location: "عنابة، الجزائر",
     footerText: "جميع الحقوق محفوظة.",
-
     all: "الكل",
-
     categories: {
       "Entrées": "المقبلات",
       "Bowls": "الباول",
@@ -389,22 +285,27 @@ const translations = {
 // GLOBAL VARIABLES
 // =====================================
 
-let currentLanguage =
-  localStorage.getItem("bolly-language") || "fr";
-
+let currentLanguage = localStorage.getItem("bolly-language") || "fr";
 let activeCategory = "all";
-// SHOPPING CART
+
+// استرجاع السلة إذا كانت محفوظة
 let cart = [];
+
+try {
+  cart = JSON.parse(localStorage.getItem("bolly-cart")) || [];
+  if (!Array.isArray(cart)) cart = [];
+} catch (error) {
+  cart = [];
+}
+
+// رقم واتساب المطعم: نضيفه لاحقاً
+const WHATSAPP_NUMBER = "";
 
 const menuGrid = document.getElementById("menuGrid");
 const categoriesContainer = document.getElementById("categories");
 const languageBtn = document.getElementById("languageBtn");
 const menuToggle = document.getElementById("menuToggle");
 const nav = document.getElementById("nav");
-
-// =====================================
-// CART ELEMENTS
-// =====================================
 
 const cartBtn = document.getElementById("cartBtn");
 const cartCount = document.getElementById("cartCount");
@@ -413,6 +314,14 @@ const closeCart = document.getElementById("closeCart");
 const cartItems = document.getElementById("cartItems");
 const cartTotal = document.getElementById("cartTotal");
 const whatsappOrder = document.getElementById("whatsappOrder");
+
+// =====================================
+// SAVE CART
+// =====================================
+
+function saveCart() {
+  localStorage.setItem("bolly-cart", JSON.stringify(cart));
+}
 
 // =====================================
 // RENDER CATEGORIES
@@ -436,12 +345,20 @@ function renderCategories() {
         type="button"
         class="category-btn ${activeCategory === category ? "active" : ""}"
         data-category="${category}"
-        aria-pressed="${activeCategory === category}"
-      >
+        aria-pressed="${activeCategory === category}">
         ${label}
       </button>
     `;
   }).join("");
+}
+
+// =====================================
+// GET PRODUCT QUANTITY
+// =====================================
+
+function getProductQuantity(productId) {
+  const item = cart.find(item => item.id === productId);
+  return item ? item.quantity : 0;
 }
 
 // =====================================
@@ -455,6 +372,7 @@ function renderProducts() {
 
   menuGrid.innerHTML = visibleProducts.map(product => {
     const name = product[currentLanguage];
+
     const description = product[
       currentLanguage === "fr" ? "descFr" : "descAr"
     ];
@@ -462,7 +380,8 @@ function renderProducts() {
     const categoryName =
       translations[currentLanguage].categories[product.category];
 
-    // لا نعرض صورة إذا لم تكن متوفرة
+    const quantity = getProductQuantity(product.id);
+
     const imageHTML = product.image
       ? `
         <img
@@ -470,49 +389,60 @@ function renderProducts() {
           src="assets/images/${product.image}"
           alt="${name}"
           loading="lazy"
-          onerror="this.style.display='none'"
-        >
+          onerror="this.style.display='none'">
       `
       : "";
 
+    const quantityHTML = quantity > 0
+      ? `
+        <div class="product-quantity-control">
+          <button
+            type="button"
+            class="quantity-btn"
+            data-product-action="decrease"
+            data-id="${product.id}"
+            aria-label="Diminuer">−</button>
+
+          <span class="quantity-value">${quantity}</span>
+
+          <button
+            type="button"
+            class="quantity-btn"
+            data-product-action="increase"
+            data-id="${product.id}"
+            aria-label="Augmenter">+</button>
+        </div>
+      `
+      : `
+        <button
+          type="button"
+          class="add-to-cart-btn"
+          data-product-action="add"
+          data-id="${product.id}">
+          ${currentLanguage === "fr"
+            ? "Ajouter au panier"
+            : "أضف إلى السلة"}
+        </button>
+      `;
+
     return `
       <article class="product-card">
-
         ${imageHTML}
 
         <div class="product-info">
-
           <h3>${name}</h3>
 
           <p class="product-description">
             ${description}
           </p>
 
-          
-<div class="product-bottom">
+          <div class="product-bottom">
+            <span class="product-category">${categoryName}</span>
+            <span class="product-price">${product.price} DA</span>
+          </div>
 
-  <span class="product-category">
-    ${categoryName}
-  </span>
-
-  <span class="product-price">
-    ${product.price} DA
-  </span>
-
-</div>
-
-<button
-  type="button"
-  class="add-to-cart-btn"
-  data-add-to-cart="${product.id}">
-  ${currentLanguage === "fr"
-    ? "Ajouter au panier"
-    : "أضف إلى السلة"}
-</button>
-
-
+          ${quantityHTML}
         </div>
-
       </article>
     `;
   }).join("");
@@ -523,9 +453,7 @@ function renderProducts() {
 // =====================================
 
 function addToCart(productId) {
-
   const product = products.find(p => p.id === productId);
-
   if (!product) return;
 
   const existingItem = cart.find(item => item.id === productId);
@@ -538,15 +466,18 @@ function addToCart(productId) {
       quantity: 1
     });
   }
-  
+
+  saveCart();
+  renderProducts();
+  renderCart();
+}
+
 // =====================================
 // CHANGE PRODUCT QUANTITY
 // =====================================
 
 function changeCartQuantity(productId, amount) {
-
   const item = cart.find(p => p.id === productId);
-
   if (!item) return;
 
   item.quantity += amount;
@@ -555,6 +486,8 @@ function changeCartQuantity(productId, amount) {
     cart = cart.filter(p => p.id !== productId);
   }
 
+  saveCart();
+  renderProducts();
   renderCart();
 }
 
@@ -563,13 +496,10 @@ function changeCartQuantity(productId, amount) {
 // =====================================
 
 function removeFromCart(productId) {
-
   cart = cart.filter(item => item.id !== productId);
 
-  renderCart();
-}
-
-
+  saveCart();
+  renderProducts();
   renderCart();
 }
 
@@ -578,10 +508,8 @@ function removeFromCart(productId) {
 // =====================================
 
 function renderCart() {
-
   const isArabic = currentLanguage === "ar";
 
-  // UPDATE CART COUNT
   const totalQuantity = cart.reduce(
     (sum, item) => sum + item.quantity,
     0
@@ -589,9 +517,7 @@ function renderCart() {
 
   cartCount.textContent = totalQuantity;
 
-  // EMPTY CART
   if (cart.length === 0) {
-
     cartItems.innerHTML = `
       <p class="cart-empty">
         ${isArabic
@@ -599,73 +525,50 @@ function renderCart() {
           : "Votre panier est vide."}
       </p>
     `;
-
   } else {
-
-    // DISPLAY PRODUCTS
     cartItems.innerHTML = cart.map(item => {
-
-      const product = products.find(
-        p => p.id === item.id
-      );
-
+      const product = products.find(p => p.id === item.id);
       if (!product) return "";
 
       const name = product[currentLanguage];
 
       return `
         <div class="cart-item">
-
           <div class="cart-item-info">
             <h3>${name}</h3>
             <p>${product.price} DA</p>
           </div>
 
           <div class="cart-item-controls">
-
             <button
               type="button"
               data-cart-action="decrease"
-              data-id="${item.id}">
-              −
-            </button>
+              data-id="${item.id}">−</button>
 
             <span>${item.quantity}</span>
 
             <button
               type="button"
               data-cart-action="increase"
-              data-id="${item.id}">
-              +
-            </button>
+              data-id="${item.id}">+</button>
 
             <button
               type="button"
               class="remove-item"
               data-cart-action="remove"
-              data-id="${item.id}">
-              ×
-            </button>
-
+              data-id="${item.id}">×</button>
           </div>
-
         </div>
       `;
-
     }).join("");
   }
 
-  // CALCULATE TOTAL
   const total = cart.reduce((sum, item) => {
-
-    const product = products.find(
-      p => p.id === item.id
-    );
+    const product = products.find(p => p.id === item.id);
 
     return sum + (
       product ? product.price * item.quantity : 0
     );
-
   }, 0);
 
   cartTotal.textContent = `${total} DA`;
@@ -674,50 +577,50 @@ function renderCart() {
 }
 
 // =====================================
+// PRODUCT CARD EVENTS
+// =====================================
+
+menuGrid.addEventListener("click", event => {
+  const button = event.target.closest("[data-product-action]");
+  if (!button) return;
+
+  const id = button.dataset.id;
+  const action = button.dataset.productAction;
+
+  if (action === "add") {
+    addToCart(id);
+  }
+
+  if (action === "increase") {
+    changeCartQuantity(id, 1);
+  }
+
+  if (action === "decrease") {
+    changeCartQuantity(id, -1);
+  }
+});
+
+// =====================================
 // CART EVENTS
 // =====================================
 
-// ADD PRODUCTS
-menuGrid.addEventListener("click", event => {
-
-  const button = event.target.closest("[data-add-to-cart]");
-
-  if (!button) return;
-
-  addToCart(button.dataset.addToCart);
-
-});
-
-// OPEN CART
 cartBtn.addEventListener("click", () => {
-
   renderCart();
-
   cartOverlay.classList.add("active");
-
 });
 
-// CLOSE CART
 closeCart.addEventListener("click", () => {
-
   cartOverlay.classList.remove("active");
-
 });
 
-// CLOSE WHEN CLICKING OUTSIDE
 cartOverlay.addEventListener("click", event => {
-
   if (event.target === cartOverlay) {
     cartOverlay.classList.remove("active");
   }
-
 });
 
-// INCREASE / DECREASE / REMOVE
 cartItems.addEventListener("click", event => {
-
   const button = event.target.closest("[data-cart-action]");
-
   if (!button) return;
 
   const id = button.dataset.id;
@@ -734,10 +637,49 @@ cartItems.addEventListener("click", event => {
   if (action === "remove") {
     removeFromCart(id);
   }
-
 });
 
+// =====================================
+// WHATSAPP ORDER
+// =====================================
 
+whatsappOrder.addEventListener("click", () => {
+  if (cart.length === 0) return;
+
+  if (!WHATSAPP_NUMBER) {
+    alert(
+      currentLanguage === "fr"
+        ? "Le numéro WhatsApp du restaurant sera ajouté prochainement."
+        : "سيتم إضافة رقم واتساب المطعم لاحقاً."
+    );
+    return;
+  }
+
+  const isArabic = currentLanguage === "ar";
+
+  let message = isArabic
+    ? "مرحباً BOLLY FOOD، أريد تأكيد طلبي:\n\n"
+    : "Bonjour BOLLY FOOD, je souhaite confirmer ma commande :\n\n";
+
+  let total = 0;
+
+  cart.forEach(item => {
+    const product = products.find(p => p.id === item.id);
+    if (!product) return;
+
+    const subtotal = product.price * item.quantity;
+    total += subtotal;
+
+    message += `${product[currentLanguage]} x ${item.quantity} = ${subtotal} DA\n`;
+  });
+
+  message += `\n${isArabic ? "المجموع" : "Total"} : ${total} DA`;
+
+  const url =
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  window.open(url, "_blank");
+});
 
 // =====================================
 // UPDATE LANGUAGE
@@ -763,8 +705,8 @@ function updatePageLanguage() {
     currentLanguage === "fr" ? "العربية" : "Français";
 
   renderCategories();
-renderProducts();
-renderCart();
+  renderProducts();
+  renderCart();
 }
 
 // =====================================
@@ -786,7 +728,6 @@ languageBtn.addEventListener("click", () => {
 
 categoriesContainer.addEventListener("click", event => {
   const button = event.target.closest("[data-category]");
-
   if (!button) return;
 
   activeCategory = button.dataset.category;
@@ -803,6 +744,7 @@ menuToggle.addEventListener("click", () => {
   const isOpen = nav.classList.toggle("open");
 
   menuToggle.setAttribute("aria-expanded", String(isOpen));
+
   menuToggle.setAttribute(
     "aria-label",
     isOpen ? "Fermer le menu" : "Ouvrir le menu"
