@@ -538,6 +538,37 @@ function addToCart(productId) {
       quantity: 1
     });
   }
+  
+// =====================================
+// CHANGE PRODUCT QUANTITY
+// =====================================
+
+function changeCartQuantity(productId, amount) {
+
+  const item = cart.find(p => p.id === productId);
+
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(p => p.id !== productId);
+  }
+
+  renderCart();
+}
+
+// =====================================
+// REMOVE PRODUCT
+// =====================================
+
+function removeFromCart(productId) {
+
+  cart = cart.filter(item => item.id !== productId);
+
+  renderCart();
+}
+
 
   renderCart();
 }
