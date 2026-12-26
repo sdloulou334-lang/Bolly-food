@@ -519,6 +519,30 @@ function renderProducts() {
 }
 
 // =====================================
+// ADD TO CART
+// =====================================
+
+function addToCart(productId) {
+
+  const product = products.find(p => p.id === productId);
+
+  if (!product) return;
+
+  const existingItem = cart.find(item => item.id === productId);
+
+  if (existingItem) {
+    existingItem.quantity++;
+  } else {
+    cart.push({
+      id: productId,
+      quantity: 1
+    });
+  }
+
+  renderCart();
+}
+
+// =====================================
 // UPDATE LANGUAGE
 // =====================================
 
