@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -11,7 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.gstatic.com" rel="preconnect">
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
@@ -19,8 +18,8 @@
 
 <body>
 
-
 <header class="header">
+
   <a href="#home" class="logo" aria-label="BOLLY FOOD">
     BOLLY<span>FOOD</span>
   </a>
@@ -34,8 +33,7 @@
 
   <div class="header-actions">
 
-    <button class="cart-btn" id="cartBtn" type="button"
-      aria-label="Shopping cart">
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="Shopping cart">
       🛒 <span id="cartCount">0</span>
     </button>
 
@@ -48,252 +46,257 @@
       id="menuToggle"
       type="button"
       aria-label="Ouvrir le menu"
-      aria-expanded="false"
-    >
+      aria-expanded="false">
       ☰
     </button>
 
   </div>
+
 </header>
 
+<main>
 
-  <main>
+  <!-- HERO -->
 
-    <!-- HERO -->
-    <section class="hero" id="home">
+  <section class="hero" id="home">
 
-      <div class="hero-bg-glow hero-glow-1"></div>
-      <div class="hero-bg-glow hero-glow-2"></div>
+    <div class="hero-bg-glow hero-glow-1"></div>
+    <div class="hero-bg-glow hero-glow-2"></div>
 
-      <div class="hero-inner">
+    <div class="hero-inner">
 
-        <div class="hero-content">
+      <div class="hero-content">
 
-          <span class="eyebrow" data-i18n="heroEyebrow">
-            INDIAN STREET FOOD
-          </span>
-
-          <h1 data-i18n="heroTitle">
-            A TASTE OF INDIA.
-          </h1>
-
-          <p data-i18n="heroText">
-            Découvrez une explosion de saveurs et de couleurs.
-          </p>
-
-          <div class="hero-buttons">
-
-  <a href="#menu" class="primary-btn" data-i18n="...">
-    Découvrir notre menu
-  </a>
-
-  <a
-    href="https://maps.app.goo.gl/PJqMUKcJEfHEq8oG9?g_st=ic"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="location-btn">
-    📍 Notre adresse
-  </a>
-
-</div>
-
-          <div class="hero-bottom-text">
-            <span>FRESH FOOD</span>
-            <span class="hero-dot"></span>
-            <span>BOLD FLAVORS</span>
-          </div>
-
-        </div>
-
-        <div class="hero-visual">
-
-          <div class="hero-image-wrap">
-
-            <div class="hero-image-glow"></div>
-
-            <img
-
-             src="assets/images/IMG_5515%202.png"
-
-              alt="BOLLY FOOD - Burger Naan Tandoori"
-              class="hero-image"
-              fetchpriority="high"
-            >
-
-          </div>
-
-          <div class="hero-product-label">
-            <span class="product-label-small">BOLLY FOOD</span>
-            <span class="product-label-main">TANDOORI BURGER</span>
-          </div>
-
-        </div>
-
-      </div>
-
-      <div class="hero-scroll">
-        <span data-i18n="heroScroll">SCROLL TO DISCOVER</span>
-        <span class="scroll-line"></span>
-      </div>
-
-    </section>
-
-    <!-- MENU -->
-    <section class="menu-section section" id="menu">
-
-      <div class="section-heading">
-        <span class="eyebrow" data-i18n="menuEyebrow">
-          NOS SPÉCIALITÉS
+        <span class="eyebrow" data-i18n="heroEyebrow">
+          INDIAN STREET FOOD
         </span>
 
-        <h2 data-i18n="menuTitle">
-          Notre Menu
-        </h2>
+        <h1 data-i18n="heroTitle">
+          A TASTE OF INDIA.
+        </h1>
 
-        <p data-i18n="menuText">
-          Explorez nos spécialités indiennes.
+        <p data-i18n="heroText">
+          Découvrez une explosion de saveurs et de couleurs.
         </p>
+
+        <div class="hero-buttons">
+
+          <a href="#menu" class="primary-btn" data-i18n="heroButton">
+            Découvrir notre menu
+          </a>
+
+          <a
+            href="https://maps.app.goo.gl/PJqMUKcJEfHEq8oG9?g_st=ic"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="location-btn">
+            📍 Notre adresse
+          </a>
+
+        </div>
+
+        <div class="hero-bottom-text">
+          <span>FRESH FOOD</span>
+          <span class="hero-dot"></span>
+          <span>BOLD FLAVORS</span>
+        </div>
+
       </div>
 
-      <div class="categories" id="categories"></div>
+      <div class="hero-visual">
 
-      <div class="products-grid" id="menuGrid">
-        <!-- Les produits seront affichés par JavaScript -->
+        <div class="hero-image-wrap">
+
+          <div class="hero-image-glow"></div>
+
+          <img
+            src="assets/images/IMG_5515%202.png"
+            alt="BOLLY FOOD - Burger Naan Tandoori"
+            class="hero-image"
+            fetchpriority="high">
+
+        </div>
+
+        <div class="hero-product-label">
+          <span class="product-label-small">BOLLY FOOD</span>
+          <span class="product-label-main">TANDOORI BURGER</span>
+        </div>
+
       </div>
 
-    </section>
-
-    
-<!-- SHOPPING CART -->
-<div class="cart-overlay" id="cartOverlay">
-
-  <div class="cart-modal" id="cartModal">
-
-    <div class="cart-header">
-      <h2 data-i18n="cartTitle">Mon panier</h2>
-
-      <button
-        type="button"
-        class="cart-close"
-        id="closeCart"
-        aria-label="Fermer">
-        ×
-      </button>
     </div>
 
-    <div class="cart-items" id="cartItems">
+    <div class="hero-scroll">
+      <span data-i18n="heroScroll">SCROLL TO DISCOVER</span>
+      <span class="scroll-line"></span>
     </div>
 
-    <div class="cart-footer">
+  </section>
 
-      <div class="cart-total">
-        <span data-i18n="cartTotal">Total</span>
-        <strong id="cartTotal">0 DA</strong>
-      </div>
+  <!-- MENU -->
 
-      <button
-        type="button"
-        class="whatsapp-order-btn"
-        id="whatsappOrder"
-        data-i18n="cartOrder">
-        Commander sur WhatsApp
-      </button>
+  <section class="menu-section section" id="menu">
 
-      <p class="cart-note" data-i18n="cartNote">
-        Votre commande sera confirmée par téléphone.
+    <div class="section-heading">
+
+      <span class="eyebrow" data-i18n="menuEyebrow">
+        NOS SPÉCIALITÉS
+      </span>
+
+      <h2 data-i18n="menuTitle">
+        Notre Menu
+      </h2>
+
+      <p data-i18n="menuText">
+        Explorez nos spécialités indiennes.
       </p>
+
+    </div>
+
+    <div class="categories" id="categories"></div>
+
+    <div class="products-grid" id="menuGrid">
+      <!-- Products generated by JavaScript -->
+    </div>
+
+  </section>
+
+  <!-- SHOPPING CART -->
+
+  <div class="cart-overlay" id="cartOverlay">
+
+    <div class="cart-modal" id="cartModal">
+
+      <div class="cart-header">
+
+        <h2 data-i18n="cartTitle">Mon panier</h2>
+
+        <button
+          type="button"
+          class="cart-close"
+          id="closeCart"
+          aria-label="Fermer">
+          ×
+        </button>
+
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="cart-footer">
+
+        <div class="cart-total">
+          <span data-i18n="cartTotal">Total</span>
+          <strong id="cartTotal">0 DA</strong>
+        </div>
+
+        <button
+          type="button"
+          class="whatsapp-order-btn"
+          id="whatsappOrder"
+          data-i18n="cartOrder">
+          Commander sur WhatsApp
+        </button>
+
+        <p class="cart-note" data-i18n="cartNote">
+          Votre commande sera confirmée par téléphone.
+        </p>
+
+      </div>
 
     </div>
 
   </div>
 
-</div>
+  <!-- ABOUT -->
 
+  <section class="about-section section" id="about">
 
-    <!-- ABOUT -->
-    <section class="about-section section" id="about">
+    <div class="section-heading">
 
-      <div class="section-heading">
-        <span class="eyebrow" data-i18n="aboutEyebrow">
-          NOTRE UNIVERS
-        </span>
+      <span class="eyebrow" data-i18n="aboutEyebrow">
+        NOTRE UNIVERS
+      </span>
 
-        <h2 data-i18n="aboutTitle">
-          Bienvenue chez BOLLY FOOD
-        </h2>
+      <h2 data-i18n="aboutTitle">
+        Bienvenue chez BOLLY FOOD
+      </h2>
 
-        <p data-i18n="aboutText">
-          Une expérience de street food inspirée des saveurs de l'Inde.
-        </p>
-      </div>
-
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact-section section" id="contact">
-
-      <div class="section-heading">
-        <span class="eyebrow" data-i18n="contactEyebrow">
-          RENDEZ-VOUS
-        </span>
-
-        <h2 data-i18n="contactTitle">
-          Retrouvez-nous
-        </h2>
-
-        <p data-i18n="contactText">
-          Venez découvrir nos spécialités à Annaba.
-        </p>
-      </div>
-
-      <div class="contact-links">
-
-        <a
-          href="tel:+213000000000"
-          class="contact-btn"
-          data-i18n="phoneButton"
-        >
-          Nous appeler
-        </a>
-
-        <a
-          href="https://www.instagram.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-btn"
-        >
-          Instagram
-        </a>
-
-      </div>
-
-      <p class="location" data-i18n="location">
-        Annaba, Algérie
+      <p data-i18n="aboutText">
+        Une expérience de street food inspirée des saveurs de l'Inde.
       </p>
 
-    </section>
+    </div>
 
-  </main>
+  </section>
 
-  <!-- FOOTER -->
-  <footer class="footer">
+  <!-- CONTACT -->
 
-    <a href="#home" class="logo">
-      BOLLY<span>FOOD</span>
-    </a>
+  <section class="contact-section section" id="contact">
 
-    <p>
-      © 2027 BOLLY FOOD —
-      <span data-i18n="footerText">Tous droits réservés.</span>
+    <div class="section-heading">
+
+      <span class="eyebrow" data-i18n="contactEyebrow">
+        RENDEZ-VOUS
+      </span>
+
+      <h2 data-i18n="contactTitle">
+        Retrouvez-nous
+      </h2>
+
+      <p data-i18n="contactText">
+        Venez découvrir nos spécialités à Annaba.
+      </p>
+
+    </div>
+
+    <div class="contact-links">
+
+      <a
+        href="tel:+213000000000"
+        class="contact-btn"
+        data-i18n="phoneButton">
+        Nous appeler
+      </a>
+
+      <a
+        href="https://www.instagram.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-btn">
+        Instagram
+      </a>
+
+    </div>
+
+    <p class="location" data-i18n="location">
+      Annaba, Algérie
     </p>
 
-    <span class="footer-tagline">
-      INDIAN STREET FOOD
-    </span>
+  </section>
 
-  </footer>
+</main>
 
-  <script src="script.js"></script>
+<!-- FOOTER -->
+
+<footer class="footer">
+
+  <a href="#home" class="logo">
+    BOLLY<span>FOOD</span>
+  </a>
+
+  <p>
+    © 2027 BOLLY FOOD —
+    <span data-i18n="footerText">Tous droits réservés.</span>
+  </p>
+
+  <span class="footer-tagline">
+    INDIAN STREET FOOD
+  </span>
+
+</footer>
+
+<script src="js/script.js"></script>
 
 </body>
 </html>
