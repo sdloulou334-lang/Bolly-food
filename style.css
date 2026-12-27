@@ -1390,4 +1390,137 @@ html[dir="rtl"] .faq-item p {
   max-width: 100%;
 }
 
+/* =================================
+   BOLLY FOOD - NEW HERO DESIGN
+================================= */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 75% 45%,
+      rgba(242, 10, 114, 0.13),
+      transparent 42%
+    ),
+    #080808;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: clamp(58px, 8vw, 105px);
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: -5px;
+  color: #ffffff;
+  margin: 22px 0;
+  text-transform: uppercase;
+}
+
+.hero-title span {
+  display: block;
+  color: #F20A72;
+}
+
+.hero-content > p {
+  max-width: 440px;
+}
+
+/* FOOD MOOD */
+
+.food-mood {
+  margin-top: 28px;
+  margin-bottom: 28px;
+  padding-left: 16px;
+  border-left: 3px solid #F20A72;
+}
+
+.food-mood-label {
+  display: block;
+  color: #F20A72;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 9px;
+}
+
+.food-mood-text {
+  color: #ffffff;
+  font-size: clamp(19px, 3vw, 27px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.food-mood-text.mood-changing {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* HERO IMAGE */
+
+.hero-image-wrap {
+  position: relative;
+}
+
+.hero-image-glow {
+  position: absolute;
+  inset: 10%;
+  background: rgba(242, 10, 114, 0.28);
+  filter: blur(65px);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.hero-image {
+  position: relative;
+  z-index: 1;
+  animation: bollyHeroFloat 5s ease-in-out infinite;
+}
+
+@keyframes bollyHeroFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* HERO GLOW */
+
+.hero-glow-1 {
+  background: rgba(242, 10, 114, 0.13);
+}
+
+.hero-glow-2 {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+  .hero-title {
+    font-size: clamp(52px, 14vw, 76px);
+    letter-spacing: -3px;
+    line-height: 1;
+  }
+
+  .food-mood {
+    margin-top: 22px;
+    margin-bottom: 22px;
+  }
+
+  .food-mood-text {
+    font-size: 21px;
+  }
+
+}
+
+
 
