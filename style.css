@@ -918,12 +918,15 @@ html[dir="rtl"] .cart-item {
    BOLLY FOOD - SMOKE & NEON EFFECT
 ================================== */
 
+html {
+  background: #080808;
+}
+
 body {
-  background-color: #080808;
+  background: transparent !important;
   position: relative;
   isolation: isolate;
 }
-
 /* نخلي محتوى الموقع فوق الخلفية */
 
 
