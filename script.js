@@ -1,3 +1,6 @@
+// =====================================
+// BOLLY FOOD - PRODUCTS
+// =====================================
 
 const products = [
   // ENTRÉES
@@ -211,24 +214,39 @@ const translations = {
     navMenu: "Menu",
     navAbout: "À propos",
     navContact: "Contact",
+
     heroEyebrow: "INDIAN STREET FOOD",
     heroTitle: "A TASTE OF INDIA.",
     heroText: "Découvrez une explosion de saveurs et de couleurs.",
     heroButton: "Découvrir notre menu",
     heroScroll: "SCROLL TO DISCOVER",
+
     menuEyebrow: "NOS SPÉCIALITÉS",
     menuTitle: "Notre Menu",
     menuText: "Explorez nos spécialités indiennes.",
+
     aboutEyebrow: "NOTRE UNIVERS",
     aboutTitle: "Bienvenue chez BOLLY FOOD",
     aboutText: "Une expérience de street food inspirée des saveurs de l'Inde.",
+
     contactEyebrow: "RENDEZ-VOUS",
     contactTitle: "Retrouvez-nous",
     contactText: "Venez découvrir nos spécialités à Annaba.",
     phoneButton: "Nous appeler",
     location: "Annaba, Algérie",
+
     footerText: "Tous droits réservés.",
+
+    cartTitle: "Mon panier",
+    cartTotal: "Total",
+    cartOrder: "Commander sur WhatsApp",
+    cartNote: "Votre commande sera confirmée par téléphone.",
+    cartEmpty: "Votre panier est vide.",
+    addButton: "Ajouter au panier",
+    whatsappMissing: "Le numéro WhatsApp du restaurant sera ajouté prochainement.",
+
     all: "Tout",
+
     categories: {
       "Entrées": "Entrées",
       "Bowls": "Bowls",
@@ -248,24 +266,39 @@ const translations = {
     navMenu: "القائمة",
     navAbout: "من نحن",
     navContact: "اتصل بنا",
+
     heroEyebrow: "مأكولات الشارع الهندية",
     heroTitle: "نكهة الهند بين يديك.",
     heroText: "اكتشفوا تجربة مليئة بالنكهات والألوان.",
     heroButton: "اكتشف قائمتنا",
     heroScroll: "اكتشف المزيد",
+
     menuEyebrow: "تخصصاتنا",
     menuTitle: "قائمة الطعام",
     menuText: "اكتشفوا أشهى أطباقنا الهندية.",
+
     aboutEyebrow: "عالمنا",
     aboutTitle: "مرحباً بكم في BOLLY FOOD",
     aboutText: "تجربة مأكولات الشارع مستوحاة من نكهات الهند.",
+
     contactEyebrow: "زورونا",
     contactTitle: "تواصلوا معنا",
     contactText: "اكتشفوا تخصصاتنا في عنابة.",
     phoneButton: "اتصل بنا",
     location: "عنابة، الجزائر",
+
     footerText: "جميع الحقوق محفوظة.",
+
+    cartTitle: "سلة المشتريات",
+    cartTotal: "المجموع",
+    cartOrder: "اطلب عبر واتساب",
+    cartNote: "سيتم تأكيد طلبكم عبر الهاتف.",
+    cartEmpty: "سلتك فارغة حالياً.",
+    addButton: "أضف إلى السلة",
+    whatsappMissing: "سيتم إضافة رقم واتساب المطعم لاحقاً.",
+
     all: "الكل",
+
     categories: {
       "Entrées": "المقبلات",
       "Bowls": "الباول",
@@ -285,24 +318,43 @@ const translations = {
 // GLOBAL VARIABLES
 // =====================================
 
-let currentLanguage = localStorage.getItem("bolly-language") || "fr";
+let currentLanguage =
+  localStorage.getItem("bolly-language") || "fr";
+
+if (!translations[currentLanguage]) {
+  currentLanguage = "fr";
+}
+
 let activeCategory = "all";
 
-// استرجاع السلة إذا كانت محفوظة
+const validProductIds = new Set(products.map(p => p.id));
+
 let cart = [];
 
 try {
-  cart = JSON.parse(localStorage.getItem("bolly-cart")) || [];
-  if (!Array.isArray(cart)) cart = [];
+  const savedCart = JSON.parse(
+    localStorage.getItem("bolly-cart")
+  );
+
+  if (Array.isArray(savedCart)) {
+    cart = savedCart
+      .filter(item =>
+        item &&
+        validProductIds.has(item.id) &&
+        Number.isInteger(item.quantity) &&
+        item.quantity > 0
+      );
+  }
 } catch (error) {
   cart = [];
 }
 
-// رقم واتساب المطعم: نضيفه لاحقاً
+// ضع رقم المطعم هنا لاحقاً دون + أو مسافات
 const WHATSAPP_NUMBER = "";
 
 const menuGrid = document.getElementById("menuGrid");
 const categoriesContainer = document.getElementById("categories");
+
 const languageBtn = document.getElementById("languageBtn");
 const menuToggle = document.getElementById("menuToggle");
 const nav = document.getElementById("nav");
@@ -324,6 +376,15 @@ function saveCart() {
 }
 
 // =====================================
+// GET PRODUCT QUANTITY
+// =====================================
+
+function getProductQuantity(productId) {
+  const item = cart.find(item => item.id === productId);
+  return item ? item.quantity : 0;
+}
+
+// =====================================
 // RENDER CATEGORIES
 // =====================================
 
@@ -340,12 +401,14 @@ function renderCategories() {
       ? t.all
       : t.categories[category];
 
+    const active = activeCategory === category;
+
     return `
       <button
         type="button"
-        class="category-btn ${activeCategory === category ? "active" : ""}"
+        class="category-btn ${active ? "active" : ""}"
         data-category="${category}"
-        aria-pressed="${activeCategory === category}">
+        aria-pressed="${active}">
         ${label}
       </button>
     `;
@@ -353,12 +416,48 @@ function renderCategories() {
 }
 
 // =====================================
-// GET PRODUCT QUANTITY
+// PRODUCT ACTION HTML
 // =====================================
 
-function getProductQuantity(productId) {
-  const item = cart.find(item => item.id === productId);
-  return item ? item.quantity : 0;
+function getProductActionHTML(productId) {
+  const quantity = getProductQuantity(productId);
+  const t = translations[currentLanguage];
+
+  if (quantity > 0) {
+    return `
+      <div class="quantity-control">
+
+        <button
+          type="button"
+          data-product-action="decrease"
+          data-id="${productId}"
+          aria-label="Diminuer">
+          −
+        </button>
+
+        <span>${quantity}</span>
+
+        <button
+          type="button"
+          data-product-action="increase"
+          data-id="${productId}"
+          aria-label="Augmenter">
+          +
+        </button>
+
+      </div>
+    `;
+  }
+
+  return `
+    <button
+      type="button"
+      class="add-to-cart"
+      data-product-action="add"
+      data-id="${productId}">
+      ${t.addButton}
+    </button>
+  `;
 }
 
 // =====================================
@@ -368,7 +467,9 @@ function getProductQuantity(productId) {
 function renderProducts() {
   const visibleProducts = activeCategory === "all"
     ? products
-    : products.filter(product => product.category === activeCategory);
+    : products.filter(product =>
+        product.category === activeCategory
+      );
 
   menuGrid.innerHTML = visibleProducts.map(product => {
     const name = product[currentLanguage];
@@ -379,8 +480,6 @@ function renderProducts() {
 
     const categoryName =
       translations[currentLanguage].categories[product.category];
-
-    const quantity = getProductQuantity(product.id);
 
     const imageHTML = product.image
       ? `
@@ -393,43 +492,15 @@ function renderProducts() {
       `
       : "";
 
-    const quantityHTML = quantity > 0
-      ? `
-        <div class="product-quantity-control">
-          <button
-            type="button"
-            class="quantity-btn"
-            data-product-action="decrease"
-            data-id="${product.id}"
-            aria-label="Diminuer">−</button>
-
-          <span class="quantity-value">${quantity}</span>
-
-          <button
-            type="button"
-            class="quantity-btn"
-            data-product-action="increase"
-            data-id="${product.id}"
-            aria-label="Augmenter">+</button>
-        </div>
-      `
-      : `
-        <button
-          type="button"
-          class="add-to-cart-btn"
-          data-product-action="add"
-          data-id="${product.id}">
-          ${currentLanguage === "fr"
-            ? "Ajouter au panier"
-            : "أضف إلى السلة"}
-        </button>
-      `;
-
     return `
-      <article class="product-card">
+      <article
+        class="product-card"
+        data-product-card="${product.id}">
+
         ${imageHTML}
 
         <div class="product-info">
+
           <h3>${name}</h3>
 
           <p class="product-description">
@@ -441,11 +512,37 @@ function renderProducts() {
             <span class="product-price">${product.price} DA</span>
           </div>
 
-          ${quantityHTML}
+          <div class="product-action-area">
+            ${getProductActionHTML(product.id)}
+          </div>
+
         </div>
+
       </article>
     `;
   }).join("");
+}
+
+// =====================================
+// UPDATE ONE PRODUCT ONLY
+// =====================================
+
+function updateProductControls(productId) {
+  const card = Array.from(
+    menuGrid.querySelectorAll("[data-product-card]")
+  ).find(element =>
+    element.dataset.productCard === productId
+  );
+
+  if (!card) return;
+
+  const actionArea = card.querySelector(
+    ".product-action-area"
+  );
+
+  if (!actionArea) return;
+
+  actionArea.innerHTML = getProductActionHTML(productId);
 }
 
 // =====================================
@@ -454,9 +551,12 @@ function renderProducts() {
 
 function addToCart(productId) {
   const product = products.find(p => p.id === productId);
+
   if (!product) return;
 
-  const existingItem = cart.find(item => item.id === productId);
+  const existingItem = cart.find(
+    item => item.id === productId
+  );
 
   if (existingItem) {
     existingItem.quantity++;
@@ -468,26 +568,36 @@ function addToCart(productId) {
   }
 
   saveCart();
-  renderProducts();
+
+  updateProductControls(productId);
   renderCart();
 }
 
 // =====================================
-// CHANGE PRODUCT QUANTITY
+// CHANGE QUANTITY
 // =====================================
 
 function changeCartQuantity(productId, amount) {
-  const item = cart.find(p => p.id === productId);
+  const item = cart.find(
+    p => p.id === productId
+  );
+
   if (!item) return;
 
   item.quantity += amount;
 
   if (item.quantity <= 0) {
-    cart = cart.filter(p => p.id !== productId);
+    cart = cart.filter(
+      p => p.id !== productId
+    );
   }
 
   saveCart();
-  renderProducts();
+
+  // تحديث البطاقة المعنية فقط
+  updateProductControls(productId);
+
+  // تحديث السلة والمجموع
   renderCart();
 }
 
@@ -496,10 +606,13 @@ function changeCartQuantity(productId, amount) {
 // =====================================
 
 function removeFromCart(productId) {
-  cart = cart.filter(item => item.id !== productId);
+  cart = cart.filter(
+    item => item.id !== productId
+  );
 
   saveCart();
-  renderProducts();
+
+  updateProductControls(productId);
   renderCart();
 }
 
@@ -508,7 +621,7 @@ function removeFromCart(productId) {
 // =====================================
 
 function renderCart() {
-  const isArabic = currentLanguage === "ar";
+  const t = translations[currentLanguage];
 
   const totalQuantity = cart.reduce(
     (sum, item) => sum + item.quantity,
@@ -520,51 +633,63 @@ function renderCart() {
   if (cart.length === 0) {
     cartItems.innerHTML = `
       <p class="cart-empty">
-        ${isArabic
-          ? "سلتك فارغة حالياً"
-          : "Votre panier est vide."}
+        ${t.cartEmpty}
       </p>
     `;
   } else {
     cartItems.innerHTML = cart.map(item => {
-      const product = products.find(p => p.id === item.id);
+      const product = products.find(
+        p => p.id === item.id
+      );
+
       if (!product) return "";
 
       const name = product[currentLanguage];
 
       return `
         <div class="cart-item">
+
           <div class="cart-item-info">
-            <h3>${name}</h3>
+            <h4>${name}</h4>
             <p>${product.price} DA</p>
           </div>
 
-          <div class="cart-item-controls">
+          <div class="cart-item-actions">
+
             <button
               type="button"
               data-cart-action="decrease"
-              data-id="${item.id}">−</button>
+              data-id="${item.id}">
+              −
+            </button>
 
             <span>${item.quantity}</span>
 
             <button
               type="button"
               data-cart-action="increase"
-              data-id="${item.id}">+</button>
+              data-id="${item.id}">
+              +
+            </button>
 
             <button
               type="button"
-              class="remove-item"
               data-cart-action="remove"
-              data-id="${item.id}">×</button>
+              data-id="${item.id}">
+              ×
+            </button>
+
           </div>
+
         </div>
       `;
     }).join("");
   }
 
   const total = cart.reduce((sum, item) => {
-    const product = products.find(p => p.id === item.id);
+    const product = products.find(
+      p => p.id === item.id
+    );
 
     return sum + (
       product ? product.price * item.quantity : 0
@@ -581,7 +706,10 @@ function renderCart() {
 // =====================================
 
 menuGrid.addEventListener("click", event => {
-  const button = event.target.closest("[data-product-action]");
+  const button = event.target.closest(
+    "[data-product-action]"
+  );
+
   if (!button) return;
 
   const id = button.dataset.id;
@@ -601,7 +729,7 @@ menuGrid.addEventListener("click", event => {
 });
 
 // =====================================
-// CART EVENTS
+// CART OPEN / CLOSE
 // =====================================
 
 cartBtn.addEventListener("click", () => {
@@ -619,8 +747,15 @@ cartOverlay.addEventListener("click", event => {
   }
 });
 
+// =====================================
+// CART BUTTON EVENTS
+// =====================================
+
 cartItems.addEventListener("click", event => {
-  const button = event.target.closest("[data-cart-action]");
+  const button = event.target.closest(
+    "[data-cart-action]"
+  );
+
   if (!button) return;
 
   const id = button.dataset.id;
@@ -648,9 +783,7 @@ whatsappOrder.addEventListener("click", () => {
 
   if (!WHATSAPP_NUMBER) {
     alert(
-      currentLanguage === "fr"
-        ? "Le numéro WhatsApp du restaurant sera ajouté prochainement."
-        : "سيتم إضافة رقم واتساب المطعم لاحقاً."
+      translations[currentLanguage].whatsappMissing
     );
     return;
   }
@@ -664,13 +797,18 @@ whatsappOrder.addEventListener("click", () => {
   let total = 0;
 
   cart.forEach(item => {
-    const product = products.find(p => p.id === item.id);
+    const product = products.find(
+      p => p.id === item.id
+    );
+
     if (!product) return;
 
     const subtotal = product.price * item.quantity;
+
     total += subtotal;
 
-    message += `${product[currentLanguage]} x ${item.quantity} = ${subtotal} DA\n`;
+    message +=
+      `${product[currentLanguage]} x ${item.quantity} = ${subtotal} DA\n`;
   });
 
   message += `\n${isArabic ? "المجموع" : "Total"} : ${total} DA`;
@@ -717,7 +855,10 @@ languageBtn.addEventListener("click", () => {
   currentLanguage =
     currentLanguage === "fr" ? "ar" : "fr";
 
-  localStorage.setItem("bolly-language", currentLanguage);
+  localStorage.setItem(
+    "bolly-language",
+    currentLanguage
+  );
 
   updatePageLanguage();
 });
@@ -727,7 +868,10 @@ languageBtn.addEventListener("click", () => {
 // =====================================
 
 categoriesContainer.addEventListener("click", event => {
-  const button = event.target.closest("[data-category]");
+  const button = event.target.closest(
+    "[data-category]"
+  );
+
   if (!button) return;
 
   activeCategory = button.dataset.category;
@@ -741,13 +885,11 @@ categoriesContainer.addEventListener("click", event => {
 // =====================================
 
 menuToggle.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
-
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  const isOpen = nav.classList.toggle("active");
 
   menuToggle.setAttribute(
-    "aria-label",
-    isOpen ? "Fermer le menu" : "Ouvrir le menu"
+    "aria-expanded",
+    String(isOpen)
   );
 
   menuToggle.textContent = isOpen ? "✕" : "☰";
@@ -755,10 +897,13 @@ menuToggle.addEventListener("click", () => {
 
 nav.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", () => {
-    nav.classList.remove("open");
+    nav.classList.remove("active");
 
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+    menuToggle.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
     menuToggle.textContent = "☰";
   });
 });
@@ -767,5 +912,5 @@ nav.querySelectorAll("a").forEach(link => {
 // INITIALIZE WEBSITE
 // =====================================
 
+saveCart();
 updatePageLanguage();
-
