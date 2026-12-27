@@ -914,15 +914,19 @@ nav.querySelectorAll("a").forEach(link => {
 
 saveCart();
 updatePageLanguage();
-// Always start website from the top
+// FORCE WEBSITE TO START FROM TOP
 if ("scrollRestoration" in history) {
   history.scrollRestoration = "manual";
 }
 
-window.addEventListener("load", function () {
+function startFromTop() {
   if (!window.location.hash) {
-    setTimeout(function () {
-      window.scrollTo(0, 0);
-    }, 300);
+    window.scrollTo(0, 0);
   }
+}
+
+window.addEventListener("pageshow", function () {
+  setTimeout(startFromTop, 100);
 });
+
+window.addEventListener("load", startFromTop);
