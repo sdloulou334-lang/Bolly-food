@@ -930,3 +930,30 @@ window.addEventListener("pageshow", function () {
 });
 
 window.addEventListener("load", startFromTop);
+/* ==================================
+   BOLLY FOOD - SCROLL PARALLAX
+================================== */
+
+(function () {
+  const smokeBackground = () => {
+    const scrollAmount = Math.min(window.scrollY * 0.08, 120);
+
+    document.documentElement.style.setProperty(
+      "--parallax-y",
+      `${-scrollAmount}px`
+    );
+  };
+
+  let scrollFrame = null;
+
+  window.addEventListener("scroll", function () {
+    if (scrollFrame) return;
+
+    scrollFrame = requestAnimationFrame(function () {
+      smokeBackground();
+      scrollFrame = null;
+    });
+  }, { passive: true });
+
+  smokeBackground();
+})();
