@@ -1522,5 +1522,47 @@ html[dir="rtl"] .faq-item p {
 
 }
 
+/* =================================
+   BOLLY FOOD - RESPONSIVE MENU
+================================= */
+
+/* Main menu container */
+#menuGrid {
+  display: block;
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+/* Desktop: 3 products */
+.menu-category-section .products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Tablet: 2 products */
+@media (max-width: 900px) {
+  .menu-category-section .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile: 1 product */
+@media (max-width: 650px) {
+  .menu-category-section .products-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .menu-category-section .product-card {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+
 
 
