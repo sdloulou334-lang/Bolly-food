@@ -982,3 +982,48 @@ window.addEventListener("load", startFromTop);
 
   smokeBackground();
 })();
+
+/* =================================
+   BOLLY FOOD - FOOD MOOD
+================================= */
+
+const foodMoodMessages = [
+  "HUNGRY? LET'S GO!",
+  "SPICE UP YOUR DAY!",
+  "CRAVING SOMETHING BOLD?",
+  "GOOD FOOD. CRAZY VIBES.",
+  "TODAY IS A BOLLY DAY!",
+  "READY FOR BIG FLAVORS?"
+];
+
+const foodMoodElement = document.getElementById("foodMoodText");
+
+if (foodMoodElement) {
+  let currentMood = -1;
+
+  function changeFoodMood() {
+    let nextMood;
+
+    do {
+      nextMood = Math.floor(
+        Math.random() * foodMoodMessages.length
+      );
+    } while (nextMood === currentMood);
+
+    currentMood = nextMood;
+
+    foodMoodElement.classList.add("mood-changing");
+
+    setTimeout(() => {
+      foodMoodElement.textContent =
+        foodMoodMessages[currentMood];
+
+      foodMoodElement.classList.remove("mood-changing");
+    }, 350);
+  }
+
+  changeFoodMood();
+
+  setInterval(changeFoodMood, 5000);
+}
+
