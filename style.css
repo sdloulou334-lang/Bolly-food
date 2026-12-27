@@ -914,3 +914,83 @@ html[dir="rtl"] .cart-item {
     transition-duration: .01ms !important;
   }
 }
+/* ==================================
+   BOLLY FOOD - SMOKE & NEON EFFECT
+================================== */
+
+body {
+  background-color: #080808;
+  position: relative;
+  isolation: isolate;
+}
+
+/* نخلي محتوى الموقع فوق الخلفية */
+
+
+/* الإضاءة الوردية والبرتقالية */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(ellipse at 15% 25%,
+      rgba(242, 10, 114, 0.16), transparent 38%),
+    radial-gradient(ellipse at 85% 65%,
+      rgba(255, 100, 35, 0.10), transparent 35%),
+    radial-gradient(ellipse at 50% 100%,
+      rgba(242, 10, 114, 0.09), transparent 40%);
+
+  background-size: 180% 180%;
+  animation: neonAtmosphere 18s ease-in-out infinite alternate;
+}
+
+/* طبقة الدخان الناعم */
+body::after {
+  content: "";
+  position: fixed;
+  top: -15%;
+  left: -10%;
+  width: 120%;
+  height: 130%;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(ellipse at 25% 35%,
+      rgba(180, 180, 180, 0.09), transparent 30%),
+    radial-gradient(ellipse at 75% 55%,
+      rgba(242, 10, 114, 0.08), transparent 32%),
+    radial-gradient(ellipse at 45% 85%,
+      rgba(160, 160, 160, 0.07), transparent 35%);
+
+  filter: blur(55px);
+  opacity: 0.8;
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
+  transition: opacity 0.4s ease;
+}
+
+@keyframes neonAtmosphere {
+  0% {
+    background-position: 0% 30%;
+  }
+  50% {
+    background-position: 100% 70%;
+  }
+  100% {
+    background-position: 20% 100%;
+  }
+}
+
+/* احترام إعداد تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+
+  body::after {
+    transform: none;
+  }
+}
