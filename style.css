@@ -1037,3 +1037,97 @@ body > * {
   border-color: #F20A72;
   box-shadow: 0 0 15px rgba(242,10,114,0.3);
 }
+/* ==================================
+   BOLLY FOOD - MENU CATEGORY HEADINGS
+================================== */
+
+.menu-category-section {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto 60px;
+}
+
+.menu-category-section:last-child {
+  margin-bottom: 0;
+}
+
+.menu-category-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.menu-category-title {
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  position: relative;
+}
+
+.menu-category-title::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 23px;
+  background: #F20A72;
+  border-radius: 5px;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+.menu-category-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    rgba(242,10,114,0.5),
+    transparent
+  );
+}
+
+html[dir="rtl"] .menu-category-title::before {
+  margin-right: 0;
+  margin-left: 12px;
+}
+
+html[dir="rtl"] .menu-category-line {
+  background: linear-gradient(
+    to left,
+    rgba(242,10,114,0.5),
+    transparent
+  );
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+  .menu-category-section {
+    margin-bottom: 45px;
+  }
+
+  .menu-category-heading {
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+
+  .menu-category-title {
+    font-size: 19px;
+  }
+
+  .menu-category-title::before {
+    height: 19px;
+    margin-right: 9px;
+  }
+
+  html[dir="rtl"] .menu-category-title::before {
+    margin-right: 0;
+    margin-left: 9px;
+  }
+
+}
