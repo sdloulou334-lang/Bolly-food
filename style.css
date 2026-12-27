@@ -1373,3 +1373,21 @@ html[dir="rtl"] .faq-item p {
 
 }
 
+/* FIX MENU CATEGORY LAYOUT */
+
+#menuGrid {
+  display: block;
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.menu-category-section .products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+  max-width: 100%;
+}
+
+
