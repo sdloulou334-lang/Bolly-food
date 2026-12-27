@@ -1131,3 +1131,162 @@ html[dir="rtl"] .menu-category-line {
   }
 
 }
+
+/* ==================================
+   BOLLY FOOD - FAQ SECTION
+================================== */
+
+.faq-section {
+  width: 100%;
+  padding: 100px 20px;
+  background: linear-gradient(
+    180deg,
+    #080808 0%,
+    #120811 50%,
+    #080808 100%
+  );
+}
+
+.faq-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.faq-header .section-label {
+  display: inline-block;
+  color: #F20A72;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+
+.faq-header h2 {
+  color: #ffffff;
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.faq-header p {
+  color: #a5a5a5;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-item {
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.faq-item:hover,
+.faq-item[open] {
+  border-color: rgba(242,10,114,0.65);
+  background: rgba(242,10,114,0.045);
+}
+
+.faq-item summary {
+  position: relative;
+  padding: 22px 55px 22px 22px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #F20A72;
+  font-size: 25px;
+  font-weight: 400;
+  transition: 0.3s ease;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.faq-item p {
+  padding: 0 22px 22px;
+  color: #bdbdbd;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* ARABIC RTL */
+
+html[dir="rtl"] .faq-item summary {
+  padding: 22px 22px 22px 55px;
+  text-align: right;
+}
+
+html[dir="rtl"] .faq-item summary::after {
+  right: auto;
+  left: 22px;
+}
+
+html[dir="rtl"] .faq-item p {
+  text-align: right;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+  .faq-section {
+    padding: 70px 16px;
+  }
+
+  .faq-header {
+    margin-bottom: 30px;
+  }
+
+  .faq-item summary {
+    padding: 19px 48px 19px 17px;
+    font-size: 14px;
+  }
+
+  html[dir="rtl"] .faq-item summary {
+    padding: 19px 17px 19px 48px;
+  }
+
+  .faq-item summary::after {
+    right: 16px;
+  }
+
+  html[dir="rtl"] .faq-item summary::after {
+    right: auto;
+    left: 16px;
+  }
+
+  .faq-item p {
+    padding: 0 17px 19px;
+    font-size: 13px;
+  }
+
+}
