@@ -1290,3 +1290,86 @@ html[dir="rtl"] .faq-item p {
   }
 
 }
+
+/* ==================================
+   BOLLY FOOD - ANNOUNCEMENT BAR
+================================== */
+
+.announcement-bar {
+  width: 100%;
+  height: 46px;
+  background: #FF6B00;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.announcement-track {
+  display: flex;
+  width: max-content;
+  flex-shrink: 0;
+  animation: announcement-scroll 28s linear infinite;
+}
+
+.announcement-content {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 32px;
+  padding-right: 32px;
+  white-space: nowrap;
+}
+
+.announcement-content span {
+  color: #080808;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.announcement-content b {
+  color: #F20A72;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+@keyframes announcement-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause on hover */
+
+.announcement-bar:hover .announcement-track {
+  animation-play-state: paused;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+  .announcement-bar {
+    height: 40px;
+  }
+
+  .announcement-content {
+    gap: 22px;
+    padding-right: 22px;
+  }
+
+  .announcement-content span {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+}
+
