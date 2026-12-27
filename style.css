@@ -997,3 +997,13 @@ body::after {
     transform: none;
   }
 }
+body::before,
+body::after {
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
