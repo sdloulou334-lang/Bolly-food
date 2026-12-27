@@ -461,65 +461,90 @@ function getProductActionHTML(productId) {
 }
 
 // =====================================
-// RENDER PRODUCTS
+// RENDER PRODUCTS BY CATEGORY
 // =====================================
 
 function renderProducts() {
-  const visibleProducts = activeCategory === "all"
-    ? products
-    : products.filter(product =>
-        product.category === activeCategory
-      );
+  const categories = activeCategory === "all"
+    ? [...new Set(products.map(product => product.category))]
+    : [activeCategory];
 
-  menuGrid.innerHTML = visibleProducts.map(product => {
-    const name = product[currentLanguage];
+  menuGrid.innerHTML = categories.map(category => {
 
-    const description = product[
-      currentLanguage === "fr" ? "descFr" : "descAr"
-    ];
+    const categoryProducts = products.filter(
+      product => product.category === category
+    );
 
     const categoryName =
-      translations[currentLanguage].categories[product.category];
+      translations[currentLanguage].categories[category];
 
-    const imageHTML = product.image
-      ? `
-        <img
-          class="product-image"
-          src="assets/images/${product.image}"
-          alt="${name}"
-          loading="lazy"
-          onerror="this.style.display='none'">
-      `
-      : "";
+    const productsHTML = categoryProducts.map(product => {
+
+      const name = product[currentLanguage];
+
+      const description = product[
+        currentLanguage === "fr" ? "descFr" : "descAr"
+      ];
+
+      const imageHTML = product.image
+        ? `
+          <img
+            class="product-image"
+            src="assets/images/${product.image}"
+            alt="${name}"
+            loading="lazy"
+            onerror="this.style.display='none'">
+        `
+        : "";
+
+      return `
+        <article
+          class="product-card"
+          data-product-card="${product.id}">
+
+          ${imageHTML}
+
+          <div class="product-info">
+
+            <h3>${name}</h3>
+
+            <p class="product-description">
+              ${description}
+            </p>
+
+            <div class="product-bottom">
+              <span class="product-category">${categoryName}</span>
+              <span class="product-price">${product.price} DA</span>
+            </div>
+
+            <div class="product-action-area">
+              ${getProductActionHTML(product.id)}
+            </div>
+
+          </div>
+
+        </article>
+      `;
+    }).join("");
 
     return `
-      <article
-        class="product-card"
-        data-product-card="${product.id}">
+      <section class="menu-category-section">
 
-        ${imageHTML}
+        <div class="menu-category-heading">
+          <span class="menu-category-title">
+            ${categoryName}
+          </span>
 
-        <div class="product-info">
-
-          <h3>${name}</h3>
-
-          <p class="product-description">
-            ${description}
-          </p>
-
-          <div class="product-bottom">
-            <span class="product-category">${categoryName}</span>
-            <span class="product-price">${product.price} DA</span>
-          </div>
-
-          <div class="product-action-area">
-            ${getProductActionHTML(product.id)}
-          </div>
-
+          <span class="menu-category-line"></span>
         </div>
 
-      </article>
+        <div class="products-grid">
+          ${productsHTML}
+        </div>
+
+      </section>
     `;
+
   }).join("");
 }
 
