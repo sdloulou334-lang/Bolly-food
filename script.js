@@ -914,3 +914,15 @@ nav.querySelectorAll("a").forEach(link => {
 
 saveCart();
 updatePageLanguage();
+// Always start website from the top
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+window.addEventListener("load", function () {
+  if (!window.location.hash) {
+    setTimeout(function () {
+      window.scrollTo(0, 0);
+    }, 300);
+  }
+});
