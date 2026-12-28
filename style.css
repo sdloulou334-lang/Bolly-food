@@ -1645,7 +1645,189 @@ html[dir="rtl"] .faq-item p {
   }
 }
 
+/* =========================================
+   BOLLY FOOD - FINAL COLOR IDENTITY
+   DEEP PLUM + PINK + BLACK + WHITE
+========================================= */
 
+:root {
+  --pink: #F20A72;
+  --pink-light: #ff4c9a;
+  --black: #211321;
+  --card: #151515;
+  --white: #ffffff;
+  --gray: #a5a5a5;
+  --border: rgba(255,255,255,.09);
+}
 
+/* MAIN BACKGROUND */
 
+html {
+  background: #211321;
+}
+
+body {
+  background: transparent !important;
+  color: #ffffff;
+}
+
+/* HEADER */
+
+.header {
+  background: rgba(33,19,33,.94);
+}
+
+/* HERO */
+
+.hero {
+  background:
+    radial-gradient(
+      ellipse at 75% 45%,
+      rgba(242,10,114,.16),
+      transparent 42%
+    ),
+    #211321;
+}
+
+.hero-product-label {
+  background: rgba(33,19,33,.94);
+}
+
+/* MENU */
+
+.menu-section {
+  background: #211321;
+}
+
+.product-card {
+  background: #151515;
+}
+
+.product-image {
+  background: #201820;
+}
+
+/* CATEGORIES */
+
+.category-btn {
+  background: #151515;
+}
+
+.category-btn:hover,
+.category-btn.active {
+  background: #F20A72;
+}
+
+/* ABOUT */
+
+.about-section {
+  background: #211321;
+}
+
+/* CONTACT */
+
+.contact-section {
+  background: #181018;
+}
+
+/* FOOTER */
+
+.footer {
+  background: #100B10;
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 650px) {
+  .nav {
+    background: #211321;
+  }
+}
+
+/* FAQ */
+
+.faq-section {
+  background: linear-gradient(
+    180deg,
+    #211321 0%,
+    #160D18 50%,
+    #211321 100%
+  );
+}
+
+/* CART */
+
+.cart-modal {
+  background: #181018;
+}
+
+/* ANNOUNCEMENT BAR - NO ORANGE */
+
+.announcement-bar {
+  background: #F20A72;
+}
+
+.announcement-content span {
+  color: #ffffff;
+}
+
+.announcement-content b {
+  color: #080808;
+}
+
+/* REMOVE ORANGE FROM SMOKE EFFECT */
+
+body::before {
+  background:
+    radial-gradient(
+      ellipse at 15% 25%,
+      rgba(242,10,114,.19),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 85% 65%,
+      rgba(242,10,114,.10),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(242,10,114,.12),
+      transparent 40%
+    );
+
+  background-size: 180% 180%;
+}
+
+/* PINK ATMOSPHERE */
+
+.hero-glow-1 {
+  background: #F20A72;
+}
+
+.hero-glow-2 {
+  background: rgba(242,10,114,.35);
+}
+
+.hero-image-glow {
+  background: rgba(242,10,114,.28);
+}
+
+/* SOCIAL ICONS */
+
+.social-icon {
+  background: #151515;
+}
+
+/* CONSISTENT PINK DETAILS */
+
+.product-card:hover {
+  border-color: rgba(242,10,114,.55);
+}
+
+.contact-btn:hover {
+  border-color: #F20A72;
+  color: #F20A72;
+}
+
+/* END OF FINAL COLOR IDENTITY */
 
