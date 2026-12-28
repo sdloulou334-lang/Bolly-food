@@ -1831,3 +1831,126 @@ body::before {
 
 /* END OF FINAL COLOR IDENTITY */
 
+/* =========================
+   FOOTER BRAND
+========================= */
+
+.footer {
+  background: #080808;
+  color: #ffffff;
+  padding: 55px 7% 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 25px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-brand .logo {
+  font-size: 30px;
+  font-weight: 900;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.footer-brand .logo span {
+  color: #F20A72;
+}
+
+.footer-description {
+  color: #a5a5a5;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 9px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.footer-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #F20A72;
+}
+
+.footer-goodbye {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.footer-goodbye h3 {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.footer-goodbye p {
+  color: #a5a5a5;
+  font-size: 13px;
+}
+
+.footer-farewell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-farewell strong {
+  color: #F20A72;
+  font-size: 22px;
+}
+
+.pink-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #F20A72;
+}
+
+.footer-bottom {
+  width: 100%;
+  border-top: 1px solid rgba(255,255,255,0.09);
+  padding-top: 20px;
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-bottom p {
+  color: #777777;
+  font-size: 11px;
+}
+
+.footer-bottom span {
+  color: #F20A72;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 45px 6% 22px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
