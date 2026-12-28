@@ -1607,6 +1607,43 @@ html[dir="rtl"] .faq-item p {
     top: 42%;
   }
 }
+/* HERO BRAND STATEMENT */
+.hero-brand-statement {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 18px 0 14px;
+  line-height: 1.1;
+}
+
+.hero-brand-statement span {
+  color: #FFFFFF;
+  font-size: clamp(13px, 1.5vw, 17px);
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.hero-brand-statement strong {
+  color: #F20A72;
+  font-size: clamp(18px, 2.2vw, 25px);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 650px) {
+  .hero-brand-statement {
+    margin: 15px 0 12px;
+  }
+
+  .hero-brand-statement span {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .hero-brand-statement strong {
+    font-size: 19px;
+  }
+}
 
 
 
