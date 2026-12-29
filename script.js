@@ -1001,3 +1001,47 @@ if (foodMoodElement) {
 
   setInterval(changeFoodMood, 5000);
 }
+
+// =====================================
+// BOLLY FOOD - MUSIC PLAYER
+// =====================================
+
+const bollyMusic = document.getElementById("bollyMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+if (bollyMusic && musicToggle) {
+  const musicIcon = musicToggle.querySelector("i");
+  const musicText = musicToggle.querySelector("span");
+
+  bollyMusic.volume = 0.25;
+
+  musicToggle.addEventListener("click", async () => {
+    if (bollyMusic.paused) {
+      try {
+        await bollyMusic.play();
+
+        musicIcon.className = "fa-solid fa-pause";
+        musicText.textContent = "Pause";
+        musicToggle.classList.add("playing");
+        musicToggle.setAttribute("aria-label", "Pause music");
+
+      } catch (error) {
+        console.error("Music could not start:", error);
+      }
+    } else {
+      bollyMusic.pause();
+
+      musicIcon.className = "fa-solid fa-play";
+      musicText.textContent = "Music";
+      musicToggle.classList.remove("playing");
+      musicToggle.setAttribute("aria-label", "Play music");
+    }
+  });
+
+  bollyMusic.addEventListener("ended", () => {
+    musicIcon.className = "fa-solid fa-play";
+    musicText.textContent = "Music";
+    musicToggle.classList.remove("playing");
+  });
+}
+
