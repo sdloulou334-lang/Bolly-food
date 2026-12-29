@@ -2036,3 +2036,75 @@ body::before {
   }
 }
 
+/* =================================
+   BOLLY FOOD - MUSIC PLAYER
+================================= */
+
+.music-toggle {
+  position: fixed;
+  bottom: 25px;
+  left: 20px;
+  z-index: 9998;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 13px 18px;
+
+  background: #080808;
+  color: #FFFFFF;
+
+  border: 1px solid #F20A72;
+  border-radius: 50px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 20px rgba(242,10,114,0.2);
+
+  transition: all 0.3s ease;
+}
+
+.music-toggle i {
+  color: #F20A72;
+  font-size: 16px;
+}
+
+.music-toggle:hover {
+  background: #F20A72;
+  color: #FFFFFF;
+  transform: translateY(-4px);
+}
+
+.music-toggle:hover i {
+  color: #FFFFFF;
+}
+
+.music-toggle.playing {
+  border-color: #F20A72;
+  animation: musicPulse 2s infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% {
+    box-shadow: 0 5px 20px rgba(242,10,114,0.2);
+  }
+  50% {
+    box-shadow: 0 5px 28px rgba(242,10,114,0.55);
+  }
+}
+
+@media (max-width: 768px) {
+  .music-toggle {
+    bottom: 18px;
+    left: 12px;
+    padding: 12px 15px;
+    font-size: 12px;
+  }
+}
+
+
