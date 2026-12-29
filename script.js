@@ -1,3 +1,4 @@
+
 // =====================================
 // BOLLY FOOD - PRODUCTS
 // =====================================
@@ -128,29 +129,6 @@ const products = [
     descAr: "نان بيتزا بدجاج التندوري."
   },
 
-  // WRAPS
-  {
-    id: "wrap-tandoori", category: "Wraps", price: 650,
-    image: "wrap-tandoori.jpg",
-    fr: "Wrap Tandoori", ar: "راب تندوري",
-    descFr: "Wrap au poulet tandoori.",
-    descAr: "راب بدجاج التندوري."
-  },
-  {
-    id: "wrap-curry", category: "Wraps", price: 650,
-    image: "wrap-curry.jpg",
-    fr: "Wrap Curry", ar: "راب كاري",
-    descFr: "Wrap aux saveurs curry.",
-    descAr: "راب بنكهة الكاري."
-  },
-  {
-    id: "wrap-crousty", category: "Wraps", price: 650,
-    image: "wrap-crousty.jpg",
-    fr: "Wrap Crousty", ar: "راب كروستي",
-    descFr: "Wrap au poulet croustillant.",
-    descAr: "راب بالدجاج المقرمش."
-  },
-
   // ACCOMPAGNEMENTS
   {
     id: "fries", category: "Accompagnements", price: 200,
@@ -253,7 +231,6 @@ const translations = {
       "Sandwichs Naan": "Sandwichs Naan",
       "Burgers Naan": "Burgers Naan",
       "Naanizzas": "Naanizzas",
-      "Wraps": "Wraps",
       "Accompagnements": "Accompagnements",
       "Boissons": "Boissons",
       "Sauces": "Sauces",
@@ -305,7 +282,6 @@ const translations = {
       "Sandwichs Naan": "ساندويتش نان",
       "Burgers Naan": "برغر نان",
       "Naanizzas": "نانيتزا",
-      "Wraps": "راب",
       "Accompagnements": "المرافقات",
       "Boissons": "المشروبات",
       "Sauces": "الصلصات",
@@ -619,10 +595,7 @@ function changeCartQuantity(productId, amount) {
 
   saveCart();
 
-  // تحديث البطاقة المعنية فقط
   updateProductControls(productId);
-
-  // تحديث السلة والمجموع
   renderCart();
 }
 
@@ -939,6 +912,7 @@ nav.querySelectorAll("a").forEach(link => {
 
 saveCart();
 updatePageLanguage();
+
 // FORCE WEBSITE TO START FROM TOP
 if ("scrollRestoration" in history) {
   history.scrollRestoration = "manual";
@@ -955,6 +929,7 @@ window.addEventListener("pageshow", function () {
 });
 
 window.addEventListener("load", startFromTop);
+
 /* ==================================
    BOLLY FOOD - SCROLL PARALLAX
 ================================== */
@@ -1026,4 +1001,3 @@ if (foodMoodElement) {
 
   setInterval(changeFoodMood, 5000);
 }
-
